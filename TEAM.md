@@ -10,6 +10,6 @@ Tên nhóm: Vũ Quang Huy (cá nhân) · Lớp: L3B · Repo: `K5-L3B-Track3-Day2
 
 ## VuQuangHuy-2A202603782
 
-- Checkpoint đã làm: CP1
-- Đã làm gì: Thiết lập môi trường Python trên Windows và chạy bộ kiểm thử. Chạy mask audit ở chế độ `decision` và `everything` để so sánh các token được tính loss.
+- Checkpoint đã làm: CP1, CP2
+- Đã làm gì: Thiết lập môi trường Python trên Windows, chạy bộ kiểm thử và so sánh hai chế độ mask `decision` và `everything`. Chạy smoke test rồi huấn luyện adapter LoRA trên tập LogiX bằng RTX 5060 Laptop GPU.
 - Đóng góp: 100%
