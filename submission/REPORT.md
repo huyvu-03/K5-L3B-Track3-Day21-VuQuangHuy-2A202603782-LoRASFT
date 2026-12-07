@@ -12,15 +12,15 @@ Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng:
 Cấu hình: LoRA r=16, α=32, `all-linear`, learning rate 2e-4, 1 epoch, seed 21, CUDA BF16. Huấn luyện 1040 hàng gọi tool trong 130 bước và 621 giây (10 phút 21 giây), với 34.400 token được tính loss (3,08%).
 Pipeline lọc trajectory theo verdict, khử trùng lặp và tạo một hàng cho mỗi quyết định, với tập dev tách theo `task_id`. Training loss trung bình là 0,064 trên các token được giám sát. Khả năng hoàn thành tác vụ sẽ được đo trên tập dev ở CP3.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+## 3 · Base vs adapted trên cùng tập dev (60 tác vụ mỗi contract, k = 3)
 
 | | prompt | pass^k | tokens / solved |
 |---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+| base (prompt tốt nhất) | few | 0.2833 | 13505 |
+| adapted | zero | 0.9833 | 3415 |
+| kiểm tra hồi quy SQL | few cho cả hai | 0.1667 → 0.3167 | |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Tất cả các lượt đánh giá đều chạy live. Trên tác vụ gọi tool, adapter tăng pass^3 thêm 70 điểm phần trăm so với base few-shot và giảm khoảng 75% số token trên mỗi lượt giải được. Trên tập SQL với cùng prompt few-shot, pass^3 tăng 15 điểm phần trăm.
 
 ## 4 · Export
 | file | MB | pass^k |
@@ -31,4 +31,4 @@ Kết luận: [viết: train có thắng prompt mạnh nhất không, trên cont
 [viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Kết quả hiện dựa trên một lần huấn luyện (seed 21) và 60 tác vụ LogiX-VN tổng hợp cho mỗi contract, với ba lượt thử mỗi tác vụ.
