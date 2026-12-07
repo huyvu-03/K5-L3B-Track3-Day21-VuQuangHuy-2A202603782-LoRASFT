@@ -3,6 +3,7 @@ __pycache__/
 adapters/*
 !adapters/.gitkeep
 out/
+*.gguf
 .llama.cpp/
 .llama-bin/
 !results/.gitkeep
